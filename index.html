@@ -1430,8 +1430,47 @@
       // 行程战术湖：错题复盘（同第9天机制）
       reviewLake("四年级下", "行程专题复盘", "🌊 行程战术湖");
 
-      trio("四年级下", "几何·面积基础", "📐 领地测绘基础", "几何面积基础");
-      lake("四年级下", "四年级下结训", "🌊 四年级下结训湖");
+      fill({
+        term: "四年级下",
+        phase: "foundation", topic: "几何·面积基础",
+        name: { redAlert: "📐 领地测绘·入门", original: "面积入门" },
+        videoSource: "gauss", videoLabel: "零食短片 · 面积公式",
+        videoTitle: "正方形与长方形面积计算", videoDuration: "1:56", videoType: "short",
+        videoUrl: "https://www.bilibili.com/video/BV1QL4y1b7PU?p=6",
+        questions: [
+          { q: "一块长方形训练场长12米、宽8米。面积是多少平方米？", answer: 96, hint: "长方形面积=长×宽=12×8=96。", ex: { t: "area", mode: "rect", L: 12, W: 8, want: "S" } },
+          { q: "正方形雷达阵地边长9米。面积是多少平方米？", answer: 81, hint: "正方形面积=边长×边长=9×9=81。", ex: { t: "area", mode: "square", A: 9, want: "S" } },
+          { q: "长方形仓库周长36米，长10米。面积是多少平方米？", answer: 80, hint: "长+宽=周长÷2=18，宽=18−10=8，面积=10×8=80。", ex: { t: "area", mode: "peri", P: 36, L: 10, want: "S" } }
+        ]
+      });
+      fill({
+        term: "四年级下",
+        phase: "advancement", topic: "几何·面积基础",
+        name: { redAlert: "📐 领地测绘·升级", original: "面积升级" },
+        videoSource: "gauss", videoLabel: "零食短片 · 面积公式",
+        videoTitle: "平行四边形面积公式", videoDuration: "2:56", videoType: "short",
+        videoUrl: "https://www.bilibili.com/video/BV1QL4y1b7PU?p=7",
+        questions: [
+          { q: "平行四边形停机坪底12米、高5米。面积是多少平方米？", answer: 60, hint: "平行四边形面积=底×高=12×5=60。", ex: { t: "area", mode: "para", B: 12, H: 5, want: "S" } },
+          { q: "一块L形阵地：大长方形长10米、宽8米，右上角切掉一块长3米、宽2米的小长方形。剩下面积多少平方米？", answer: 74, hint: "大面积80，切掉6，剩下74。", ex: { t: "area", mode: "cut", L: 10, W: 8, l: 3, w: 2, want: "S" } },
+          { q: "两个相同的长方形，每个长6米、宽4米，拼成一个更大的长方形。拼成后的面积是多少平方米？", answer: 48, hint: "一个面积24，两个共48。拼合不改变总面积。", ex: { t: "area", mode: "join", L: 6, W: 4, n: 2, want: "S" } }
+        ]
+      });
+      fill({
+        term: "四年级下",
+        phase: "consolidate", topic: "几何·面积基础",
+        name: { redAlert: "📐 领地测绘·巩固", original: "面积巩固" },
+        videoSource: "gauss", videoLabel: "零食短片 · 面积公式",
+        videoTitle: "三角形面积公式", videoDuration: "2:18", videoType: "short",
+        videoUrl: "https://www.bilibili.com/video/BV1QL4y1b7PU?p=8",
+        questions: [
+          { q: "三角形观察哨底10米、高6米。面积是多少平方米？", answer: 30, hint: "三角形面积=底×高÷2=10×6÷2=30。", ex: { t: "area", mode: "tri", B: 10, H: 6, want: "S" } },
+          { q: "平行四边形面积48平方米。与它同底同高的三角形面积是多少平方米？", answer: 24, hint: "同底同高时，三角形面积是平行四边形的一半：48÷2=24。", ex: { t: "area", mode: "half", S: 48, want: "S" } },
+          { q: "梯形工事上底4米、下底10米、高6米。面积是多少平方米？", answer: 42, hint: "梯形面积=（上底+下底）×高÷2=（4+10）×6÷2=42。", ex: { t: "area", mode: "trap", A: 4, B: 10, H: 6, want: "S" } }
+        ]
+      });
+
+      reviewLake("四年级下", "四年级下结训复盘", "🏁 四年级下结训湖");
 
       // —— 五年级上：数论 → 一半模型 → 复杂行程 ——
       trio("五年级上", "数论·整除特征", "🔢 整除口令", "整除特征");
@@ -2033,6 +2072,8 @@
           return "追及问题：同向追赶，路程差 ÷ 速度差 = 时间。";
         case "bridge":
           return "过桥/错车：别忘了车身长度，路程里要加上车长。";
+        case "area":
+          return "面积题：先认出图形，再套公式。长方形=长×宽，三角形和梯形都要记得÷2。不规则图形先割成会算的块。";
         default:
           return "先标出已知和所求，选一种方法（画图 / 假设 / 方程）再列式。";
       }
@@ -3241,6 +3282,64 @@
             {
               say: `时间等于 ${q.answer}。记住：追及用速度差。`,
               formula: `时间 = ${q.answer}`,
+              paint: (stage) => {
+                stage.innerHTML = `<div class="eq-box"><span class="pop">${escapeHtml(String(q.answer))}</span></div>`;
+              }
+            }
+          ]
+        };
+      }
+
+      if (ex.t === "area") {
+        let say1 = "面积题先认图形，再套公式。";
+        let formula1 = "先认图形，再求面积";
+        if (ex.mode === "rect") {
+          say1 = `长方形：长${ex.L}、宽${ex.W}。面积 = 长 × 宽。`;
+          formula1 = `${ex.L} × ${ex.W}`;
+        } else if (ex.mode === "square") {
+          say1 = `正方形边长${ex.A}。面积 = 边长 × 边长。`;
+          formula1 = `${ex.A} × ${ex.A}`;
+        } else if (ex.mode === "peri") {
+          say1 = `已知周长${ex.P}、长${ex.L}。先求宽，再求面积。`;
+          formula1 = `宽 = ${ex.P}÷2 − ${ex.L}`;
+        } else if (ex.mode === "para") {
+          say1 = `平行四边形：底${ex.B}、高${ex.H}。面积 = 底 × 高。高要垂直于底。`;
+          formula1 = `${ex.B} × ${ex.H}`;
+        } else if (ex.mode === "cut") {
+          say1 = `先算大长方形，再减去切掉的小长方形。`;
+          formula1 = `${ex.L}×${ex.W} − ${ex.l}×${ex.w}`;
+        } else if (ex.mode === "join") {
+          say1 = `拼合不改变总面积。先算一块，再乘块数。`;
+          formula1 = `${ex.L}×${ex.W}×${ex.n}`;
+        } else if (ex.mode === "tri") {
+          say1 = `三角形：底${ex.B}、高${ex.H}。面积 = 底 × 高 ÷ 2。`;
+          formula1 = `${ex.B} × ${ex.H} ÷ 2`;
+        } else if (ex.mode === "half") {
+          say1 = `同底同高时，三角形面积是平行四边形的一半。`;
+          formula1 = `${ex.S} ÷ 2`;
+        } else if (ex.mode === "trap") {
+          say1 = `梯形：上底${ex.A}、下底${ex.B}、高${ex.H}。面积 =（上底+下底）×高÷2。`;
+          formula1 = `(${ex.A}+${ex.B}) × ${ex.H} ÷ 2`;
+        }
+        return {
+          steps: [
+            {
+              say: say1,
+              formula: formula1,
+              paint: (stage) => {
+                stage.innerHTML = `<div class="eq-box">${escapeHtml(formula1)}</div>`;
+              }
+            },
+            {
+              say: q.hint || "按公式算出面积。",
+              formula: q.hint || "",
+              paint: (stage) => {
+                stage.innerHTML = `<div class="eq-box">${escapeHtml(q.hint || "代入公式")}</div>`;
+              }
+            },
+            {
+              say: `面积是 ${q.answer}。记住：三角形和梯形最后都要除以 2。`,
+              formula: String(q.answer),
               paint: (stage) => {
                 stage.innerHTML = `<div class="eq-box"><span class="pop">${escapeHtml(String(q.answer))}</span></div>`;
               }
